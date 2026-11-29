@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArthurX Toggle — ArthurX VFX</title>
+<style>
+  :root { --page: #ffffff; --text: #1d1a4a; --mute: #8580b0; --line: #dcdaf0; --chip: #f4f3fc; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Helvetica Neue", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(680px, 100vw - 32px); padding: 32px 0 60px; }
+  .crumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; font-weight: 600; color: var(--mute); }
+  .crumb a { color: inherit; text-decoration: none; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 999px; }
+  .crumb a:hover { color: var(--text); border-color: var(--text); }
+  h1 { margin: 0; font: italic 800 28px/1.1 "Avenir Next", "Nunito", -apple-system, "Segoe UI", sans-serif; }
+  .sub { margin: 6px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; min-height: 240px; padding: 36px 16px; margin: 20px 0 12px; border: 1.5px solid var(--line); border-radius: 18px; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+  .snippet { position: relative; margin-top: 18px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--chip); }
+  .snippet pre { margin: 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; padding-right: 64px; }
+  .copy-btn { position: absolute; top: 10px; right: 10px; height: 28px; padding: 0 11px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--page); color: var(--text); font: 700 12px/1 inherit; cursor: pointer; }
+  .copy-btn:hover { border-color: var(--text); }
+  .embed body { place-items: start center; min-height: 0; } .embed .crumb, .embed h1, .embed .sub, .embed .hint, .embed .snippet { display: none; } .embed main { padding: 0; } .embed .stage { border: 0; margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">ArthurX VFX</a><a href="../gallery/">Gallery</a></nav>
+  <h1>ArthurX Toggle</h1>
+  <p class="sub">A switch whose flip is a drawn 43-frame animation.</p>
+  <div class="stage">
+    <arthurx-toggle id="el" label="Notifications"></arthurx-toggle>
+  </div>
+  <p class="hint">Click it or press Space on it, then flip it back.</p>
+  <p class="said" aria-live="polite"></p>
+  <div class="snippet">
+    <button class="copy-btn" type="button" id="copy">Copy</button>
+    <pre id="code">&lt;script src="toggle.js"&gt;&lt;/script&gt;
+&lt;arthurx-toggle label="Notifications"&gt;&lt;/arthurx-toggle&gt;</pre>
+  </div>
+</main>
+<script src="toggle.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), el = document.getElementById('el');
+if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
+const say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('change', () => say('change: ' + (el.checked ? 'on' : 'off')));
+document.getElementById('copy').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById('code').textContent); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1200); } catch {}
+});
+</script>
+</body>
+</html>

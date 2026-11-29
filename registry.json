@@ -1,0 +1,225 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "arthurx-vfx",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:file",
+      "title": "ArthurX Button",
+      "description": "A button that reacts like an anime impact frame: it squashes when pressed, inverts for one frame on release, and a burst goes off behind it with clouds and ドン!. A secondary variant is quieter. One file, no dependencies, defines <arthurx-button>.",
+      "categories": [
+        "button",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "button/button.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/button.js"
+        }
+      ],
+      "docs": "ArthurX Button is a plain script that registers a custom element. Load /arthurx-vfx/button.js with a script tag (or import 'arthurx-vfx/button'), then use <arthurx-button>Confirm</arthurx-button> (variant=\"secondary\" for the quiet one). Listen for click; call el.done() when the action worked to land a check on it."
+    },
+    {
+      "name": "toggle",
+      "type": "registry:file",
+      "title": "ArthurX Toggle",
+      "description": "A switch whose flip is 43 painted frames: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. The frames are inside the file (about 500 KB). One file, no dependencies, defines <arthurx-toggle>.",
+      "categories": [
+        "switch",
+        "toggle",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "toggle/toggle.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/toggle.js"
+        }
+      ],
+      "docs": "ArthurX Toggle is a plain script that registers a custom element. Load /arthurx-vfx/toggle.js with a script tag (or import 'arthurx-vfx/toggle'), then use <arthurx-toggle label=\"Notifications\"></arthurx-toggle>. Read el.checked and listen for change. Works in forms with a name."
+    },
+    {
+      "name": "slider",
+      "type": "registry:file",
+      "title": "ArthurX Slider",
+      "description": "A range slider whose thumb stretches and lags on a spring, with cumulus rolling up behind a fast drag and a crescent thrown ahead on release. One file, no dependencies, defines <arthurx-slider>.",
+      "categories": [
+        "slider",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "slider/slider.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/slider.js"
+        }
+      ],
+      "docs": "ArthurX Slider is a plain script that registers a custom element. Load /arthurx-vfx/slider.js with a script tag (or import 'arthurx-vfx/slider'), then use <arthurx-slider value=\"30\" label=\"Volume\"></arthurx-slider>, with min, max, step and unit. Read el.value; it fires input and change. Works in forms with a name."
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:file",
+      "title": "ArthurX Checkbox",
+      "description": "A checkbox that slashes: crescents swing round the box, crystals fly, the tick draws itself, and ズザッ lands in dotted letters. One file, no dependencies, defines <arthurx-checkbox>.",
+      "categories": [
+        "checkbox",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "checkbox/checkbox.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/checkbox.js"
+        }
+      ],
+      "docs": "ArthurX Checkbox is a plain script that registers a custom element. Load /arthurx-vfx/checkbox.js with a script tag (or import 'arthurx-vfx/checkbox'), then use <arthurx-checkbox>Remember me</arthurx-checkbox>. Read el.checked and listen for change. Works in forms with a name."
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "ArthurX Radio",
+      "description": "A radio group whose picked dot springs in with a fan of wedges, two puffs and a hollow ポン. One file, no dependencies, defines <arthurx-radio>.",
+      "categories": [
+        "radio",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "radio/radio.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/radio.js"
+        }
+      ],
+      "docs": "ArthurX Radio is a plain script that registers a custom element. Load /arthurx-vfx/radio.js with a script tag (or import 'arthurx-vfx/radio'), then use <arthurx-radio label=\"Plan\"><option value=\"a\" selected>Option A</option><option value=\"b\">Option B</option></arthurx-radio>. Read el.value and listen for change. Works in forms with a name."
+    },
+    {
+      "name": "input",
+      "type": "registry:file",
+      "title": "ArthurX Input",
+      "description": "A text field that kicks up a puff of dust from the caret on every key. One file, no dependencies, defines <arthurx-input>.",
+      "categories": [
+        "input",
+        "text",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "input/input.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/input.js"
+        }
+      ],
+      "docs": "ArthurX Input is a plain script that registers a custom element. Load /arthurx-vfx/input.js with a script tag (or import 'arthurx-vfx/input'), then use <arthurx-input label=\"Name\" placeholder=\"Type something\"></arthurx-input>. Read and set el.value; it fires input and change. Works in forms with a name."
+    },
+    {
+      "name": "tabs",
+      "type": "registry:file",
+      "title": "ArthurX Tabs",
+      "description": "Tabs where the raised tab slides to the one you pick, stretching, and lands with wedges and a puff. One file, no dependencies, defines <arthurx-tabs>.",
+      "categories": [
+        "tabs",
+        "navigation",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tabs/tabs.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/tabs.js"
+        }
+      ],
+      "docs": "ArthurX Tabs is a plain script that registers a custom element. Load /arthurx-vfx/tabs.js with a script tag (or import 'arthurx-vfx/tabs'), then use <arthurx-tabs label=\"Sections\"><option>Home</option><option>Profile</option></arthurx-tabs>. Listen for change (e.detail: index, value, label) and show the panel yourself."
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "ArthurX Progress",
+      "description": "A loading bar with a storm cloud riding its leading edge, pebbles lifting off the ground and ゴゴゴゴ; at the end a burst, ドン! and a check. One file, no dependencies, defines <arthurx-progress>.",
+      "categories": [
+        "progress",
+        "loading",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "progress/progress.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/progress.js"
+        }
+      ],
+      "docs": "ArthurX Progress is a plain script that registers a custom element. Load /arthurx-vfx/progress.js with a script tag (or import 'arthurx-vfx/progress'), then use <arthurx-progress label=\"Loading\"></arthurx-progress>, then el.set(n) with progress from 0 to 1. Listen for arthurx:done (fires once). el.reset() for the next task."
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "ArthurX Rating",
+      "description": "Five stars that pop in one after another, with wedges and a hollow ポン on the last; five gets a burst. One file, no dependencies, defines <arthurx-rating>.",
+      "categories": [
+        "rating",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/rating.js"
+        }
+      ],
+      "docs": "ArthurX Rating is a plain script that registers a custom element. Load /arthurx-vfx/rating.js with a script tag (or import 'arthurx-vfx/rating'), then use <arthurx-rating label=\"Rating\"></arthurx-rating>. Read el.value (0 to 5) and listen for change. Works in forms with a name."
+    },
+    {
+      "name": "toast",
+      "type": "registry:file",
+      "title": "ArthurX Toast",
+      "description": "A notification that streaks in as a smear, lands in dust with ズザッ, wobbles and leaves by shrinking. One file, no dependencies, defines <arthurx-toast>.",
+      "categories": [
+        "toast",
+        "notification",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "toast/toast.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/toast.js"
+        }
+      ],
+      "docs": "ArthurX Toast is a plain script that registers a custom element. Load /arthurx-vfx/toast.js with a script tag (or import 'arthurx-vfx/toast'), put <arthurx-toast></arthurx-toast> where toasts should appear and call el.show(\"Saved\"). It stays for the duration attribute (2.6 s) or until el.hide()."
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:file",
+      "title": "ArthurX Tooltip",
+      "description": "A help button whose hint springs out like a speech bubble, with puffs and a hollow カチッ. One file, no dependencies, defines <arthurx-tooltip>.",
+      "categories": [
+        "tooltip",
+        "help",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tooltip/tooltip.js",
+          "type": "registry:file",
+          "target": "~/public/arthurx-vfx/tooltip.js"
+        }
+      ],
+      "docs": "ArthurX Tooltip is a plain script that registers a custom element. Load /arthurx-vfx/tooltip.js with a script tag (or import 'arthurx-vfx/tooltip'), then use <arthurx-tooltip text=\"Helpful hint!\"></arthurx-tooltip>. Opens on hover, focus and tap; Escape closes it."
+    }
+  ]
+}

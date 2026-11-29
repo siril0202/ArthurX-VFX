@@ -1,0 +1,57 @@
+{
+  "name": "arthurx-vfx",
+  "version": "1.0.0",
+  "description": "ArthurX VFX — standalone anime-inspired VFX web components with spring physics and hand-drawn canvas effects.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./core": "./core.js",
+    "./button": "./button/button.js",
+    "./toggle": "./toggle/toggle.js",
+    "./slider": "./slider/slider.js",
+    "./checkbox": "./checkbox/checkbox.js",
+    "./radio": "./radio/radio.js",
+    "./input": "./input/input.js",
+    "./tabs": "./tabs/tabs.js",
+    "./progress": "./progress/progress.js",
+    "./rating": "./rating/rating.js",
+    "./toast": "./toast/toast.js",
+    "./tooltip": "./tooltip/tooltip.js"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "test": "node tools/test.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "keywords": [
+    "arthurx-vfx",
+    "web-components",
+    "custom-elements",
+    "animation",
+    "vfx",
+    "spring-physics",
+    "canvas",
+    "ui-components"
+  ],
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "core.js",
+    "button/button.js",
+    "toggle/toggle.js",
+    "slider/slider.js",
+    "checkbox/checkbox.js",
+    "radio/radio.js",
+    "input/input.js",
+    "tabs/tabs.js",
+    "progress/progress.js",
+    "rating/rating.js",
+    "toast/toast.js",
+    "tooltip/tooltip.js",
+    "registry.json",
+    "LICENSE",
+    "README.md"
+  ]
+}

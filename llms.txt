@@ -1,0 +1,34 @@
+# ArthurX VFX
+
+> Ordinary UI controls that react like anime: squash and overshoot on springs, and drawn effects (smoke, impact bursts, slashes, splashes) with manga sound-effect lettering, on one canvas over the page. Each is one plain script that registers a custom element: no dependencies, no build step, no other files to fetch. MIT licensed.
+
+## Drop-in components
+
+Each is one plain script that registers a custom element. Load it with a `<script src="...">` tag or import via `'arthurx-vfx/<name>'`. Do not rewrite or split the file. Each file carries a copy of the shared core; the first one loaded sets `window.ArthurXFX` and the rest reuse it, so any mix shares one canvas and one loop.
+
+- [Button](button/button.js): A button that reacts like an anime impact frame: it squashes when pressed, inverts for one frame on release, and a burst goes off behind it with clouds and ドン!. A secondary variant is quieter. `<arthurx-button>`: `<arthurx-button>Confirm</arthurx-button>` (`variant="secondary"` for the quiet one). Listen for `click`; call `el.done()` when the action worked to land a check on it. [Docs](button/README.md)
+- [Toggle](toggle/toggle.js): A switch whose flip is 43 painted frames: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. The frames are inside the file (about 500 KB). `<arthurx-toggle>`: `<arthurx-toggle label="Notifications"></arthurx-toggle>`. Read `el.checked` and listen for `change`. Works in forms with a `name`. [Docs](toggle/README.md)
+- [Slider](slider/slider.js): A range slider whose thumb stretches and lags on a spring, with cumulus rolling up behind a fast drag and a crescent thrown ahead on release. `<arthurx-slider>`: `<arthurx-slider value="30" label="Volume"></arthurx-slider>`, with `min`, `max`, `step` and `unit`. Read `el.value`; it fires `input` and `change`. Works in forms with a `name`. [Docs](slider/README.md)
+- [Checkbox](checkbox/checkbox.js): A checkbox that slashes: crescents swing round the box, crystals fly, the tick draws itself, and ズザッ lands in dotted letters. `<arthurx-checkbox>`: `<arthurx-checkbox>Remember me</arthurx-checkbox>`. Read `el.checked` and listen for `change`. Works in forms with a `name`. [Docs](checkbox/README.md)
+- [Radio](radio/radio.js): A radio group whose picked dot springs in with a fan of wedges, two puffs and a hollow ポン. `<arthurx-radio>`: `<arthurx-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></arthurx-radio>`. Read `el.value` and listen for `change`. Works in forms with a `name`. [Docs](radio/README.md)
+- [Input](input/input.js): A text field that kicks up a puff of dust from the caret on every key. `<arthurx-input>`: `<arthurx-input label="Name" placeholder="Type something"></arthurx-input>`. Read and set `el.value`; it fires `input` and `change`. Works in forms with a `name`. [Docs](input/README.md)
+- [Tabs](tabs/tabs.js): Tabs where the raised tab slides to the one you pick, stretching, and lands with wedges and a puff. `<arthurx-tabs>`: `<arthurx-tabs label="Sections"><option>Home</option><option>Profile</option></arthurx-tabs>`. Listen for `change` (`e.detail`: `index`, `value`, `label`) and show the panel yourself. [Docs](tabs/README.md)
+- [Progress](progress/progress.js): A loading bar with a storm cloud riding its leading edge, pebbles lifting off the ground and ゴゴゴゴ; at the end a burst, ドン! and a check. `<arthurx-progress>`: `<arthurx-progress label="Loading"></arthurx-progress>`, then `el.set(n)` with progress from 0 to 1. Listen for `arthurx:done` (fires once). `el.reset()` for the next task. [Docs](progress/README.md)
+- [Rating](rating/rating.js): Five stars that pop in one after another, with wedges and a hollow ポン on the last; five gets a burst. `<arthurx-rating>`: `<arthurx-rating label="Rating"></arthurx-rating>`. Read `el.value` (0 to 5) and listen for `change`. Works in forms with a `name`. [Docs](rating/README.md)
+- [Toast](toast/toast.js): A notification that streaks in as a smear, lands in dust with ズザッ, wobbles and leaves by shrinking. `<arthurx-toast>`: Put `<arthurx-toast></arthurx-toast>` where toasts should appear and call `el.show("Saved")`. It stays for the `duration` attribute (2.6 s) or until `el.hide()`. [Docs](toast/README.md)
+- [Tooltip](tooltip/tooltip.js): A help button whose hint springs out like a speech bubble, with puffs and a hollow カチッ. `<arthurx-tooltip>`: `<arthurx-tooltip text="Helpful hint!"></arthurx-tooltip>`. Opens on hover, focus and tap; Escape closes it. [Docs](tooltip/README.md)
+
+Colours are `--ax-*` CSS variables; a page's own `:root` values win. Effects switch off for `prefers-reduced-motion`.
+
+## The skill
+
+- [arthurx-vfx skill](skills/arthurx-vfx/SKILL.md): the workflow and rules these were made by.
+- [core.js](skills/arthurx-vfx/core.js): the shared core (`Spring`, the effects, the lettering, the palette, a custom-element base class with one clock).
+- [starter.html](skills/arthurx-vfx/starter.html): the smallest whole example, a like button.
+- [look.mjs](skills/arthurx-vfx/look.mjs): stops the clock, steps a reaction to chosen moments and saves the frames side by side.
+
+## How the art was made
+
+- [making-of/README.md](making-of/README.md): how the lettering and the toggle's frames were generated, traced, aligned and packed, and why the toggle is drawn rather than simulated.
+- [making-of/prompts.md](making-of/prompts.md): every image prompt and setting, in order.
+- [making-of/lettering.html](making-of/lettering.html): each sound-effect word from generated sprite to finished lettering.
