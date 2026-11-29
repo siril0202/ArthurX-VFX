@@ -1,44 +1,59 @@
 # ArthurX VFX
 
-Standalone Web Components that react like anime. At rest they are clean, ordinary controls. Use one and it squashes and overshoots on springs, and throws drawn effects around itself: smoke puffs, impact bursts, crystal chips, slashes, splashes and smoke rings, with manga sound-effect lettering (ドン!, カチッ, ズザッ).
+**Anime-inspired Web Components with spring physics and hand-drawn canvas VFX.**
 
-Every effect is drawn in code on one canvas over the page. The lettering is stored as traced vector paths, and the toggle is 43 painted frames; both live inside the component files, so there is nothing else to fetch. Zero runtime dependencies, zero build step required, MIT licensed.
+At rest, every control is clean and minimal. Interact with one and it squashes and overshoots on springs while throwing drawn effects across the page: smoke puffs, impact bursts, crystal shards, crescent slashes, water splashes, and manga sound-effect lettering (`ドン!`, `カチッ`, `ズザッ`, `ポン`, `シュッ`, `ゴゴゴゴ`).
 
-## Components (12 demos across 11 elements)
+- **11 Standalone Web Components** (12 interactive demos)
+- **Zero Runtime Dependencies** & **Zero Build Step Required**
+- **Single-File Drop-in or ES Module Import** (`import 'arthurx-vfx'`)
+- **Native Form Integration** via `ElementInternals` (`FormData` ready)
+- **CSS Token Theming** (`--ax-*`) & **`prefers-reduced-motion`** support
 
-| Component | Element | What happens |
-|---|---|---|
-| [Button](button/) | `<arthurx-button>` | Press and it squashes flat. Let go and it inverts for one frame, a burst goes off behind it, clouds roll off the corners and ドン! lands. `done()` puts a check on it. The secondary variant (`variant="secondary"`) is a small squash and three wedges. |
-| [Toggle](toggle/) | `<arthurx-toggle>` | A drawn animation: the knob smears across, slams into the end and throws up a splash, and the track floods and settles. |
-| [Slider](slider/) | `<arthurx-slider>` | The thumb stretches into a teardrop and lags on a spring. Drag fast and cumulus rolls up behind it; let go and a crescent flies on ahead. |
-| [Checkbox](checkbox/) | `<arthurx-checkbox>` | Two crescents swing round the box, crystals fly, the tick draws itself, ズザッ in dotted letters. |
-| [Radio](radio/) | `<arthurx-radio>` | The dot springs in, a fan of wedges, two puffs and a hollow ポン. |
-| [Input](input/) | `<arthurx-input>` | Every key kicks up dust where the caret is. |
-| [Tabs](tabs/) | `<arthurx-tabs>` | The raised tab slides, stretching, and lands with wedges and a puff. |
-| [Progress](progress/) | `<arthurx-progress>` | A storm cloud rides the leading edge, pebbles lift off the ground, ゴゴゴゴ; at the end a burst, ドン! and a check. |
-| [Rating](rating/) | `<arthurx-rating>` | Stars pop in one after another; five gets a burst. |
-| [Toast](toast/) | `<arthurx-toast>` | Streaks in as a smear, lands in dust with ズザッ, wobbles and leaves by shrinking. |
-| [Tooltip](tooltip/) | `<arthurx-tooltip>` | The hint springs out like a speech bubble with puffs and カチッ. |
+---
 
-## Visual Identity & Theming
+## Quick Start
 
-White paper, two-tone effects (white, lavender and a violet line), pink accents, and an impact burst on every confirm. Control styles use `--ax-*` CSS variables (`--ax-ink`, `--ax-card`, `--ax-pri`, `--ax-acc`, `--ax-soft`, `--ax-bw`, `--ax-r`, `--ax-sh`, etc.), so overriding `:root { --ax-acc: ... }` in your stylesheet customizes every component cleanly.
-
-## Run the Demo Website Locally
+Clone and run the standalone demo website locally:
 
 ```sh
+git clone https://github.com/siril0202/ArthurX-VFX.git
+cd ArthurX-VFX
 node tools/serve.mjs
 # or: npm run serve
-# open http://localhost:8000/
 ```
 
-That opens the ArthurX VFX landing page and component gallery at `/` (and `/gallery/`), plus individual component docs & playgrounds at `/button/`, `/toggle/`, etc.
+Open `http://127.0.0.1:8000/` to explore:
+- **Landing Page & Playground** (`/`) — Hero interactive preview, live `--ax-*` theme presets, category-filtered gallery, copyable HTML/import snippets, and a live `FormData` form playground.
+- **Full Component Grid** (`/gallery/`) — All 12 demos side by side.
+- **Individual Component Pages** (`/button/`, `/toggle/`, `/slider/`, etc.) — Isolated demos with copyable snippets and `?embed=1` support.
+- **Lettering Lab** (`/making-of/lettering.html`) — Traced vector katakana word breakdown (`solid`, `hollow`, `dotted`).
+
+---
+
+## Components (12 Demos Across 11 Elements)
+
+| Component | Custom Element | What Happens |
+|---|---|---|
+| [Button](button/) | `<arthurx-button>` | Press and it squashes flat. Release and it inverts for one frame, a burst goes off behind it, clouds roll off the corners, and ドン! lands. `el.done()` lands a check mark. `variant="secondary"` is a subtle squash with accent wedges. |
+| [Toggle](toggle/) | `<arthurx-toggle>` | A 43-frame drawn animation: the knob smears across, slams into the end, throws up a splash crown, and the track floods and settles. |
+| [Slider](slider/) | `<arthurx-slider>` | The thumb stretches into a teardrop and lags on a spring. Drag fast for rolling cumulus behind it; release at speed to launch a crescent ahead. |
+| [Checkbox](checkbox/) | `<arthurx-checkbox>` | Two crescents swing around the box, crystal shards fly, the tick draws itself, and ズザッ lands in screentone letters. |
+| [Radio](radio/) | `<arthurx-radio>` | The picked dot springs in with a fan of wedges, two smoke puffs, and a hollow ポン. |
+| [Input](input/) | `<arthurx-input>` | Focus throws corner wedges; every keystroke kicks up dust and occasional shards from the caret position. |
+| [Tabs](tabs/) | `<arthurx-tabs>` | The raised tab indicator slides and stretches to the selected tab, landing with wedges, speed lines, and puffs. |
+| [Progress](progress/) | `<arthurx-progress>` | A storm cloud rides the leading edge, pebbles lift off the ground, and ゴゴゴゴ rumbles; completion fires `arthurx:done` with a burst, ドン!, and check mark. |
+| [Rating](rating/) | `<arthurx-rating>` | Stars pop in sequentially with wedges and ポン; picking 5 stars triggers a full impact burst. |
+| [Toast](toast/) | `<arthurx-toast>` | Streaks in as a smear, skids to a stop in dust with ズザッ, wobbles, and shrinks away. |
+| [Tooltip](tooltip/) | `<arthurx-tooltip>` | The speech-bubble hint springs out with puffs, a ring, and a hollow カチッ. |
+
+---
 
 ## Installation & Usage
 
-### Option 1: Plain Script Tag (Drop-in)
+### Option 1: Plain `<script>` Tag (Drop-in)
 
-Copy any component `.js` file into your project and load it with a `<script>` tag:
+Copy any single component `.js` file into your project and load it directly:
 
 ```html
 <script src="arthurx-vfx/button/button.js"></script>
@@ -48,51 +63,83 @@ Copy any component `.js` file into your project and load it with a `<script>` ta
 <arthurx-toggle label="Notifications"></arthurx-toggle>
 
 <script src="arthurx-vfx/progress/progress.js"></script>
-<arthurx-progress label="Uploading"></arthurx-progress>   <!-- then el.set(0.4) -->
+<arthurx-progress label="Uploading"></arthurx-progress>
+<script>
+  document.querySelector('arthurx-progress').set(0.4);
+</script>
 ```
 
-### Option 2: ES Module / Local Package Import
+### Option 2: ES Module / Package Import
 
-Install or link the local `ArthurX-VFX` folder in any project and import individual components or the full barrel:
+Install or link `ArthurX-VFX` in your project (Vite, Next.js, Astro, or native ESM) and import individual controls or the entire suite:
 
 ```js
 import 'arthurx-vfx/button';
 import 'arthurx-vfx/toggle';
-// or register all eleven custom elements:
+
+// Or register all eleven <arthurx-*> elements at once:
 import 'arthurx-vfx';
 ```
 
-Each folder's README lists the attributes, properties, CSS parts, and events. The value controls (`toggle`, `slider`, `checkbox`, `radio`, `input`, `rating`) work inside a `<form>` via `ElementInternals` like native inputs.
+### Shared Core Architecture
 
-**How the files share:** Each component file carries its own copy of the core (springs, the effects layer, the lettering, about 40 KB). The first one loaded sets `window.ArthurXFX` and the others reuse it, so any mix of them on a page shares one canvas and one animation loop. The toggle is about 500 KB because its 43 frames are embedded inside it.
+Each component file carries a self-contained copy of the shared core (~40 KB; `toggle.js` is ~500 KB due to its embedded 43-frame sprite sheet). The first component loaded initializes `window.ArthurXFX`, and any subsequent components reuse the same single overlay canvas and `requestAnimationFrame` loop.
 
-For AI coding agents, [llms.txt](llms.txt) lists every file and usage pattern.
+Value controls (`toggle`, `slider`, `checkbox`, `radio`, `input`, `rating`) implement `formAssociated = true` via `ElementInternals`, so `new FormData(form)` captures their values automatically.
 
-## Authoring Custom VFX Controls
+---
 
-`skills/arthurx-vfx/` contains the authoring guide and utilities:
+## Visual Identity & CSS Tokens
 
-- `SKILL.md` is the workflow and animation rules.
-- `core.js` is the shared core every component is built on.
-- `starter.html` is the smallest whole example, a like button.
-- `look.mjs` pauses the clock, steps a reaction to chosen moments, and saves frames side by side.
+Override any `--ax-*` CSS variable on `:root` or a parent container to customize colors and geometry:
 
-[making-of/](making-of/) documents how the painted lettering paths and toggle sprite sheet were produced.
+| Variable | Default | Purpose |
+|---|---|---|
+| `--ax-ink` | `#1d1a4a` | Outlines, borders, text, and inverted impact frame |
+| `--ax-card` | `#ffffff` | Control surface fill |
+| `--ax-soft` | `#b8b3ff` | Offset hard shadow color |
+| `--ax-pri` | `#8f8df7` | Slider track fill, radio dot, rating stars, toast icon |
+| `--ax-acc` | `#ff5fa8` | Focus rings, check marks, progress bar fill |
+| `--ax-bw` / `--ax-r` | `3.2px` / `15px` | Border width and border radius |
+| `--ax-slider-width` | `230px` | Width of `<arthurx-slider>` |
+| `--ax-input-width` | `230px` | Width of `<arthurx-input>` |
+| `--ax-progress-width` | `280px` | Width of `<arthurx-progress>` |
 
-## Working on This Repository
+---
 
-- `core.js` is the source of the shared core. After editing it, run `node tools/build.mjs` (or `npm run build`), which stamps it into every component file (between the `// >>> arthurx core` markers) and into `skills/arthurx-vfx/core.js`. `node tools/build.mjs --check` exits 1 if any file is out of date.
-- `art/words/` holds the six painted sound-effect words. `tools/trace.py` traces them into paths and writes them into `core.js` (`uv run --with potracer --with pillow --with numpy python tools/trace.py`).
-- `toggle/frames.webp` is the toggle's sprite sheet (43 frames, 8 across, 300 by 325 each). The build writes it into `toggle/toggle.js`.
-- `node tools/test.mjs` (with `npm run serve` running, or auto-starting/targeting a URL) drives every control with real touch and key events at mobile and desktop widths, verifies form values, checks for horizontal scroll and runtime exceptions, and exits 1 on failure. `node tools/shot.mjs URL OUT W H SCALE` captures screenshots. Both require Chrome/Chromium/Edge (`CHROME=...` if installed in a custom path).
+## Development, Build & Testing
+
+- **Stamp shared core into components:** Edit [core.js](core.js) or [toggle/frames.webp](toggle/frames.webp), then run:
+  ```sh
+  npm run build
+  ```
+- **Verify sync state:**
+  ```sh
+  npm run build:check
+  ```
+- **Run headless browser test suite** (verifies touch, mouse, keyboard, forms, mobile `390px` and desktop `1280px` layouts, and zero runtime errors across all 11 component pages):
+  ```sh
+  npm test
+  ```
+- **Capture screenshots / frame sheets:**
+  ```sh
+  node tools/shot.mjs URL OUT W H SCALE
+  ```
+- **Re-trace lettering paths** from [art/words/](art/words/):
+  ```sh
+  uv run --with potracer --with pillow --with numpy python tools/trace.py
+  ```
+
+For custom component authoring guidelines and frame-stepping tools, see [skills/arthurx-vfx/SKILL.md](skills/arthurx-vfx/SKILL.md) and [making-of/](making-of/README.md). For AI coding agents, see [llms.txt](llms.txt).
+
+---
 
 ## Limits
 
-- **Checked in headless Chromium** with real touch, mouse, and key events.
-- **The effects canvas sits on top of everything** at the highest z-index and ignores pointer events (`pointer-events: none`). Effects can fly over modals or sticky headers.
-- **Effects behind a control are drawn inside it** (the button's and progress bar's bursts, the five-star burst) and are clipped if a parent sets `overflow: hidden`.
-- **Reduced motion** (`prefers-reduced-motion: reduce`) turns every effect off while preserving springs and state changes.
+- **Overlay canvas:** Effects render on a fixed `pointer-events: none` canvas at the top z-index and can fly over modals or sticky headers.
+- **Back-layer clipping:** Effects drawn behind a control (button bursts, progress bursts, five-star bursts) live inside the host shadow root and are clipped by ancestor `overflow: hidden`.
+- **Reduced motion:** `prefers-reduced-motion: reduce` disables canvas VFX while keeping spring motion and state changes intact.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for full license terms and original copyright attribution.
+MIT License. See [LICENSE](LICENSE) for full license terms and attribution.
